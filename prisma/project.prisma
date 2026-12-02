@@ -1,0 +1,12 @@
+model Project {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String   @db.VarChar(120)
+  place     String   @db.VarChar(180)
+  status    String   @db.VarChar(80)
+  type      String   @db.VarChar(100)
+  image     String   @db.VarChar(2048)
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  @@index([createdAt, id])
+}

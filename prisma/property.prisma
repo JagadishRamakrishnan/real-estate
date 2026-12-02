@@ -1,0 +1,35 @@
+model Property {
+  id                 String          @id @default(uuid()) @db.Uuid
+  slug               String          @unique @db.VarChar(180)
+  title              String          @db.VarChar(180)
+  description        String          @db.Text
+  propertyType       PropertyType
+  status             PropertyStatus  @default(DRAFT)
+  price              Decimal?        @db.Decimal(14, 2)
+  currency           String          @default("INR") @db.Char(3)
+  city               String          @db.VarChar(100)
+  cityNormalized     String          @db.VarChar(100)
+  locality           String          @db.VarChar(140)
+  localityNormalized String          @db.VarChar(140)
+  bedrooms           Int
+  bathrooms          Int?
+  area               Decimal         @db.Decimal(12, 2)
+  areaUnit           String          @default("sq.ft.") @db.VarChar(20)
+  areaDescription    String?         @db.VarChar(120)
+  features           String[]        @default([])
+  label              String?         @db.VarChar(80)
+  ownerId            String?         @db.Uuid
+  owner              User?           @relation(fields: [ownerId], references: [id], onDelete: SetNull)
+  images             PropertyImage[]
+  inquiries          Inquiry[]
+  wishlistItems      WishlistItem[]
+  createdAt          DateTime        @default(now()) @db.Timestamptz(6)
+  updatedAt          DateTime        @updatedAt @db.Timestamptz(6)
+
+  @@index([status, cityNormalized, propertyType, price, id])
+  @@index([status, cityNormalized, bedrooms, price, id])
+  @@index([status, localityNormalized, propertyType])
+  @@index([status, createdAt, id])
+  @@index([status, price, id])
+  @@index([ownerId, status, createdAt])
+}

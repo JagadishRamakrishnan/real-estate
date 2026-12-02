@@ -1,0 +1,35 @@
+enum UserRole {
+  USER
+  AGENT
+  ADMIN
+}
+
+enum PropertyType {
+  VILLA
+  APARTMENT
+  HOUSE
+  COMMERCIAL
+  LAND
+}
+
+enum PropertyStatus {
+  DRAFT
+  PUBLISHED
+  SOLD
+  RENTED
+}
+
+enum InquiryStatus {
+  NEW
+  CONTACTED
+  CLOSED
+}
+
+enum HeroPage {
+  HOME
+  ABOUT
+  CONTACT
+  PROJECTS
+  PROPERTIES
+  SERVICES
+}

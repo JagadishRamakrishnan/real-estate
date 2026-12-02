@@ -1,0 +1,19 @@
+model HeroContent {
+  id            String   @id @default(uuid()) @db.Uuid
+  page          HeroPage
+  position      Int      @default(0)
+  eyebrow       String?  @db.VarChar(80)
+  searchTitle   String?  @db.VarChar(80)
+  title         String   @db.VarChar(120)
+  description   String   @db.VarChar(500)
+  imageUrl      String   @db.VarChar(2048)
+  imagePublicId String?  @db.VarChar(255)
+  card1Title    String?  @db.VarChar(80)
+  card1ImageUrl String?  @db.VarChar(2048)
+  card2Title    String?  @db.VarChar(80)
+  card2ImageUrl String?  @db.VarChar(2048)
+  createdAt     DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt     DateTime @updatedAt @db.Timestamptz(6)
+
+  @@unique([page, position])
+}

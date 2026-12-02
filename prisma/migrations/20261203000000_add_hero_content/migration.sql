@@ -1,0 +1,70 @@
+CREATE TYPE "HeroPage" AS ENUM ('HOME', 'ABOUT', 'CONTACT', 'PROJECTS', 'PROPERTIES', 'SERVICES');
+
+CREATE TABLE "HeroContent" (
+    "id" UUID NOT NULL,
+    "page" "HeroPage" NOT NULL,
+    "position" INTEGER NOT NULL DEFAULT 0,
+    "eyebrow" VARCHAR(80),
+    "searchTitle" VARCHAR(80),
+    "title" VARCHAR(120) NOT NULL,
+    "description" VARCHAR(500) NOT NULL,
+    "imageUrl" VARCHAR(2048) NOT NULL,
+    "imagePublicId" VARCHAR(255),
+    "card1Title" VARCHAR(80),
+    "card1ImageUrl" VARCHAR(2048),
+    "card2Title" VARCHAR(80),
+    "card2ImageUrl" VARCHAR(2048),
+    "createdAt" TIMESTAMPTZ(6) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMPTZ(6) NOT NULL,
+
+    CONSTRAINT "HeroContent_pkey" PRIMARY KEY ("id")
+);
+
+CREATE UNIQUE INDEX "HeroContent_page_position_key" ON "HeroContent"("page", "position");
+
+INSERT INTO "HeroContent"
+    ("id", "page", "position", "eyebrow", "searchTitle", "title", "description", "imageUrl",
+     "card1Title", "card1ImageUrl", "card2Title", "card2ImageUrl", "updatedAt")
+VALUES
+    ('20000000-0000-4000-8000-000000000001', 'HOME', 0, NULL, 'Find Your Dream Home',
+     'Discover Your Perfect Place to Call Home',
+     'Explore exceptional properties designed around your lifestyle. From modern apartments to luxury residences, find a place you''ll love to call home.',
+     'https://residences.loamhouse.com.au/assets/EXT_Terrace.jpg', NULL, NULL, NULL, NULL, CURRENT_TIMESTAMP),
+    ('20000000-0000-4000-8000-000000000002', 'HOME', 1, NULL, 'Find Your Dream Home',
+     'Experience Luxury Living Like Never Before',
+     'Discover thoughtfully designed luxury homes that combine elegant architecture, modern comfort and exceptional living spaces.',
+     'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c', NULL, NULL, NULL, NULL, CURRENT_TIMESTAMP),
+    ('20000000-0000-4000-8000-000000000003', 'HOME', 2, NULL, 'Find Your Dream Home',
+     'Find A Home That Matches Your Lifestyle',
+     'Explore beautiful properties in the perfect locations and take the next step towards your dream home.',
+     'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea', NULL, NULL, NULL, NULL, CURRENT_TIMESTAMP),
+    ('20000000-0000-4000-8000-000000000004', 'ABOUT', 0, 'A little about us', NULL,
+     'Helping people find a place to belong.',
+     'We believe finding a home should feel as considered as the life you’ll build in it.',
+     'https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=2200&q=85',
+     'Thoughtful interiors', 'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=600&q=80',
+     'Homes with character', 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=600&q=80', CURRENT_TIMESTAMP),
+    ('20000000-0000-4000-8000-000000000005', 'CONTACT', 0, 'We’re listening', NULL,
+     'Let’s talk about what comes next.',
+     'Share a little about what you’re looking for. We’ll take it from there, together.',
+     'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=85',
+     'Thoughtful interiors', 'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=600&q=80',
+     'Homes with character', 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=600&q=80', CURRENT_TIMESTAMP),
+    ('20000000-0000-4000-8000-000000000006', 'PROJECTS', 0, 'Places with purpose', NULL,
+     'A better way to live, thoughtfully built.',
+     'Discover considered developments that bring good design, a sense of community, and everyday ease together.',
+     'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=85',
+     'Thoughtful interiors', 'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=600&q=80',
+     'Homes with character', 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=600&q=80', CURRENT_TIMESTAMP),
+    ('20000000-0000-4000-8000-000000000007', 'PROPERTIES', 0, 'Find your place', NULL,
+     'Discover Exceptional Living',
+     'Explore a considered collection of homes shaped around the way you want to live.',
+     'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=85',
+     'Thoughtful interiors', 'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=600&q=80',
+     'Homes with character', 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=600&q=80', CURRENT_TIMESTAMP),
+    ('20000000-0000-4000-8000-000000000008', 'SERVICES', 0, 'Here for every step', NULL,
+     'A more considered property journey.',
+     'Good guidance is personal. We make the process clearer, calmer, and centred around what matters to you.',
+     'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=85',
+     'Thoughtful interiors', 'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=600&q=80',
+     'Homes with character', 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=600&q=80', CURRENT_TIMESTAMP);

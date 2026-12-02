@@ -1,0 +1,19 @@
+model Inquiry {
+  id         String        @id @default(uuid()) @db.Uuid
+  propertyId String        @db.Uuid
+  property   Property      @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  userId     String?       @db.Uuid
+  user       User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+  fullName   String        @db.VarChar(120)
+  email      String        @db.VarChar(320)
+  phone      String?       @db.VarChar(32)
+  message    String        @db.VarChar(4000)
+  status     InquiryStatus @default(NEW)
+  createdAt  DateTime      @default(now()) @db.Timestamptz(6)
+  updatedAt  DateTime      @updatedAt @db.Timestamptz(6)
+
+  @@unique([propertyId, email])
+  @@index([propertyId, createdAt])
+  @@index([status, createdAt])
+  @@index([userId, createdAt])
+}

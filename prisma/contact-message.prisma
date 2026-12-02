@@ -1,0 +1,10 @@
+model ContactMessage {
+  id        String   @id @default(uuid()) @db.Uuid
+  fullName  String   @db.VarChar(120)
+  email     String   @db.VarChar(320)
+  interest  String   @db.VarChar(80)
+  message   String   @db.VarChar(4000)
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+
+  @@index([createdAt, id])
+}
